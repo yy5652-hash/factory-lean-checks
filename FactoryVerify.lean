@@ -1,5 +1,5 @@
 import FactoryVerify.McCranieOddK
-import FactoryVerify.Erdos828Converse
+import FactoryVerify.Erdos828Full
 import FactoryVerify.A256544Finite
 import FactoryVerify.A079727C1Public
 import FactoryVerify.A179524VanishPublic
