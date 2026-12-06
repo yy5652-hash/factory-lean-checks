@@ -1,0 +1,19 @@
+name: Lean build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry / admit
+        run: "! grep -rnwE 'sorry|admit' FactoryVerify"
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Print axioms
+        run: |
+          for f in FactoryVerify/*.lean; do lake env lean "$f"; done 2>&1 | tee axioms.log
+          grep "depends on axioms" axioms.log
